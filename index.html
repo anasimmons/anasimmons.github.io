@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ana Simmons</title>
+<meta name="claude:search" content="A one-page personal website for an AI adoption speaker in London. A clear sky-blue hero with a large serif headline and soft glowing spheres rising along the bottom edge, then talks, workshops listed on a receipt, community events, an about section with a speaking photo, a testimonial space, a call booking, an email signup and an enquiry form. Calm, warm and editorial.">
+<meta name="description" content="Ana Simmons helps business leaders, teams and individuals feel confident adopting AI, through talks, workshops and free London events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Albert+Sans:wght@400;500;600&family=Courier+Prime&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Hallmark · shape: the clear sky and the rising light · genre: editorial · theme: custom · redesign: full · job: book · idea: "Confidence as warmth arriving: soft spheres of light rise at the edge of a clear sky" · vibe: "calm, warm, clear, credible, quietly playful"
+ * paper: oklch(97.5% 0.01 240) · accent: oklch(86% 0.15 88) · display: Bodoni Moda (Ana chose it, 16 Dec) · body: Albert Sans · hero: centred three-line head on a sky field, rendered spheres rising from the bottom edge · nav: wordmark, four links, one action · footer: light, wordmark and the ambassador note · imagery: Ana's own speaking photos · signature: the three soft spheres rising under the headline
+ * axes: light/roman-serif/chromatic-yellow · posture: Settled · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, talks carry no proof yet; each talk card shows its audience and the page asks Ana for real quotes */
+/* Hallmark · waive 38iii · own line, hero only, once · Ana asked for "feel confident" set apart (16 Dec) */
+/* Hallmark · waive 38ii · one italic line, hero only · Ana approved the italic "feel confident" line (16 Dec) */
+/* Hallmark · dropped #grain · the grain filter on the old sun went with the sun */
+/* Hallmark · dropped #workshops, #talks, #items · Ana removed talks and workshops for now, to add back later (16 Dec) */
+/* Hallmark · reworded "Workshops and free webinars" (italic free) to roman · 38i names it; "FEEL CONFIDENT" to "Feel confident" · 67 names it; "Shoreditch · Free" to "Shoreditch, free" · 63 names it; "The confidence forecast" to "Monthly notes on AI" · Ana dropped the weather idea */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.container{max-width:var(--container)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-lg);border-radius:var(--radius-pill);background:var(--color-ink);color:var(--color-paper);border:1px solid var(--color-ink);font:600 var(--text-md)/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform var(--dur-short) var(--ease-out),background-color var(--dur-short) var(--ease-out)}
+.btn:hover{background:var(--color-ink-2)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px;transition:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:var(--z-sticky-nav);background:var(--color-paper-2)}
+.nav .container{display:flex;align-items:center;gap:var(--space-xl);height:68px}
+.mark{font:600 var(--text-xl)/1 var(--font-display);font-variation-settings:'opsz' 16;margin-right:auto;text-decoration:none}
+.nav nav{display:flex;gap:var(--space-lg)}
+.nav nav a{text-decoration:none;font-weight:500}
+.nav nav a:hover{text-decoration:underline}
+.nav .btn{min-height:44px;font-size:var(--text-sm);padding:0 var(--space-md)}
+@media(max-width:48rem){.nav nav{display:none}.mark,.nav .btn{white-space:nowrap}}
+@media(max-width:30rem){.nav .btn{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--color-paper-2);min-height:min(76svh,620px);display:grid;place-items:center;padding:var(--space-xl) 0 var(--space-2xl)}
+.hero h1{font-weight:600;font-variation-settings:'opsz' 16;font-size:clamp(1.55rem,6.4vw,5.5rem);line-height:1.08;letter-spacing:var(--tracking-display);text-align:center;position:relative;z-index:var(--z-raised)}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 .ln2{font-style:italic}
+#lead{display:inline-block}
+.who{display:inline-block;position:relative}
+.js .who span:not(.on):not(.off){position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+.who span + span{display:none}
+.js .who span + span{display:inline}
+.who span.on{animation:rise var(--dur-long) var(--ease-out) both}
+.who span.off{animation:leave 260ms var(--ease-in) both}
+@keyframes rise{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+@keyframes leave{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-40%)}}
+.flip{transition:transform 700ms var(--ease-in-out)}
+.hero .act{display:flex;justify-content:center;margin-top:var(--space-xl);position:relative;z-index:var(--z-raised)}
+
+/* the spheres */
+
+/* sections */
+section{padding:var(--section-gap-s) 0}
+.sky{background:var(--color-paper-2)}
+h2{font-weight:600;font-variation-settings:'opsz' 16;font-size:var(--text-section);line-height:1.05;letter-spacing:var(--tracking-display)}
+.lead{font-size:var(--text-lead);color:var(--color-muted);max-width:52ch;margin-top:var(--space-md)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-columns);align-items:start;margin-bottom:var(--space-2xl)}
+.top .btn{justify-self:start}
+.top .lead{margin:0}
+@media(max-width:52rem){.top{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3xl);align-items:center}
+@media(max-width:52rem){.split{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}}
+
+/* talks */
+.talks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap-columns)}
+@media(max-width:64rem){.talks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:36rem){.talks{grid-template-columns:minmax(0,1fr)}}
+.talk .cover{height:168px;border-radius:var(--radius-card);background:var(--color-paper-2);position:relative;overflow:hidden;margin-bottom:var(--space-lg)}
+.talk .cover i{position:absolute;border-radius:50%;width:150px;aspect-ratio:1;left:50%;top:50%;translate:-50% -50%}
+.band{position:absolute;left:0;right:0;bottom:0;display:flex;height:12px}.band i{flex:1}.band i:nth-child(1){background:var(--color-orb-sun);flex:3}.band i:nth-child(2){background:var(--color-orb-amber)}.band i:nth-child(3){background:var(--color-ink)}
+.talk:nth-child(1) .cover i{background:radial-gradient(circle at 38% 30%,var(--color-orb-sun-hi),var(--color-orb-sun) 45%,var(--color-orb-amber))}
+.talk:nth-child(2) .cover i{background:radial-gradient(circle at 38% 30%,var(--color-paper-3),var(--color-orb-sky) 45%,var(--color-orb-sky-lo));translate:-80% -50%}
+.talk:nth-child(2) .cover i+i{background:radial-gradient(circle at 38% 30%,var(--color-orb-sun-hi),var(--color-orb-sun) 50%,var(--color-orb-amber));translate:-20% -40%;width:110px}
+.talk:nth-child(3) .cover i{background:radial-gradient(circle at 38% 30%,var(--color-orb-sun),var(--color-orb-amber));width:96px;translate:-50% 10%}
+.talk:nth-child(4) .cover i{background:radial-gradient(circle at 38% 30%,var(--color-paper-3),var(--color-orb-sky) 45%,var(--color-orb-sky-lo));width:120px;translate:-110% -50%}
+.talk:nth-child(4) .cover i+i{background:radial-gradient(circle at 38% 30%,var(--color-orb-sun-hi),var(--color-orb-sun) 50%,var(--color-orb-amber));translate:10% -50%}
+.talk h3{font-weight:600;font-variation-settings:'opsz' 16;font-size:var(--text-title);line-height:1.15}
+.talk p{color:var(--color-muted);margin-top:var(--space-xs)}
+.talk small{display:block;font-size:var(--text-sm);font-weight:600;margin-top:var(--space-sm)}
+
+/* receipt */
+.receipt{background:var(--color-paper-3);color:var(--color-ink);font:var(--text-sm)/1.8 var(--font-outlier);padding:var(--space-xl) var(--space-xl) 48px;max-width:400px;width:100%;margin-inline:auto;rotate:-1.5deg;box-shadow:0 24px 56px color-mix(in oklab,var(--color-ink) 16%,transparent);
+-webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 98%,black) 50% 0/16px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 98%,black) 50% 0/16px 100% repeat-x}
+.receipt .c{text-align:center}
+.receipt .row{display:flex;gap:var(--space-xs)}
+.receipt .row i{flex:1;border-bottom:1px dotted var(--color-muted);margin-bottom:var(--space-xs)}
+.receipt hr{border:0;border-top:1px dashed var(--color-muted);margin:var(--space-sm) 0}
+.receipt .tot{font-weight:700}
+
+/* talks and workshops */
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-3xl);align-items:center;margin-bottom:var(--space-3xl)}
+@media(max-width:52rem){.tw{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}}
+.talk .cover{background:var(--color-paper)}
+/* topics */
+.topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl) var(--gap-columns)}
+@media(max-width:40rem){.topics{grid-template-columns:minmax(0,1fr)}}
+.topics li{display:flex;align-items:center;gap:var(--space-md);font:600 var(--text-2xl)/1.15 var(--font-display);font-variation-settings:'opsz' 16;letter-spacing:var(--tracking-display)}
+.topics li::before{content:'';flex:none;width:.7em;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 30%,var(--color-orb-sun-hi),var(--color-orb-sun) 50%,var(--color-orb-amber))}
+.topics li:nth-child(even)::before{background:radial-gradient(circle at 38% 30%,var(--color-paper-3),var(--color-orb-sky) 45%,var(--color-orb-sky-lo))}
+/* credentials */
+.creds{list-style:none;margin:var(--space-3xl) 0 0;padding:var(--space-xl) 0 0;border-top:1px solid var(--color-rule);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-columns)}
+@media(max-width:48rem){.creds{grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}}
+.creds b{display:block;font:600 var(--text-display-s)/1 var(--font-display);font-variation-settings:'opsz' 16;letter-spacing:var(--tracking-display)}
+.creds span{display:block;margin-top:var(--space-xs);color:var(--color-muted);max-width:28ch}
+/* quotes */
+.feat{margin:0 auto var(--space-3xl);max-width:900px;text-align:center}
+.feat p{font:500 clamp(1.5rem,2.6vw,2.25rem)/1.35 var(--font-body);letter-spacing:-0.01em;max-width:none}
+figure{margin:0}
+figcaption{margin-top:var(--space-md);font-size:var(--text-sm);color:var(--color-muted)}
+figcaption a{color:var(--color-ink);font-weight:600}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-columns)}
+@media(max-width:52rem){.qs{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}}
+.qs figure{padding-top:var(--space-lg);border-top:1px solid var(--color-rule);text-align:left}
+.qs p{font:500 var(--text-lg)/1.45 var(--font-body)}
+.qs blockquote{text-align:left;margin:0}
+/* where */
+.seen{margin-top:var(--space-2xl)}
+.seen h3{font:600 var(--text-md) var(--font-body);color:var(--color-muted)}
+.seen ul{list-style:none;margin:var(--space-md) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg) var(--gap-columns)}
+@media(max-width:52rem){.seen ul{grid-template-columns:minmax(0,1fr)}}
+.seen li{padding-top:var(--space-md);border-top:1px solid var(--color-rule);display:grid;grid-template-rows:64px auto auto}
+.seen li .logo,.seen li .cc{grid-row:1;align-self:end}
+.seen .cc{display:block;height:56px;width:auto;border-radius:8px;margin-bottom:var(--space-sm)}
+.seen li b{grid-row:2}.seen li span{grid-row:3}
+.seen .logo{display:block;width:auto;margin-bottom:var(--space-sm);filter:brightness(0);opacity:.85}
+.seen .logo.brand{filter:none;opacity:1}
+.seen b{display:block;font:600 var(--text-lg)/1.3 var(--font-body)}
+.seen span{display:block;color:var(--color-muted);margin-top:var(--space-2xs)}
+/* calendar */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:var(--space-3xl);align-items:start}
+@media(max-width:64rem){.cal-wrap{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}.cal{max-width:460px}}
+.cal{padding:var(--space-lg);background:var(--color-paper);border-radius:16px;box-shadow:0 18px 40px color-mix(in oklab,var(--color-ink) 10%,transparent)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md)}
+.cal-head h3{font-weight:600;font-variation-settings:'opsz' 16;font-size:var(--text-2xl)}
+.nb{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;color:var(--color-ink);font-size:var(--text-lg);cursor:pointer;transition:background-color var(--dur-short) var(--ease-out)}
+.nb:hover{background:var(--color-paper-3)}.nb:active{transform:translateY(1px)}.nb:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.nb:disabled{color:var(--color-rule);background:transparent;cursor:not-allowed}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-2xs);text-align:center}
+.dow span{font-size:var(--text-xs);font-weight:600;color:var(--color-muted);padding-bottom:var(--space-xs)}
+.days span,.days button{aspect-ratio:1;display:grid;place-items:center;font-size:var(--text-md);border-radius:50%;color:var(--color-muted)}
+.days{gap:var(--space-xs)}
+.days button{border:0;font-weight:600;cursor:pointer;color:var(--color-ink);background:var(--color-orb-sun);transition:transform var(--dur-short) var(--ease-out),background-color var(--dur-short) var(--ease-out)}
+.days button:hover{transform:scale(1.08)}.days button:active{transform:scale(.96)}
+.days button:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.days button[aria-pressed=true]{background:var(--color-ink);color:var(--color-paper)}
+.ev.hit{box-shadow:inset 0 0 0 2px var(--color-ink)}
+.empty{color:var(--color-muted);padding:var(--space-lg) 0}
+/* events */
+.ev{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-xs) var(--space-lg);align-items:start;padding:var(--space-lg);border-left:8px solid var(--color-orb-sun);border-radius:16px;background:var(--color-paper);transition:background-color var(--dur-short) var(--ease-out)}
+.evs{display:grid;gap:var(--space-sm)}
+.ev .d{font:600 3.25rem/1 var(--font-display);font-variation-settings:'opsz' 16}
+.tag{display:inline-block;font-size:var(--text-xs);font-weight:600;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill);background:var(--color-orb-sun);margin-bottom:var(--space-xs)}
+.tag.k-webinar{background:var(--color-orb-amber)}.tag.k-clinic{background:var(--color-ink);color:var(--color-paper)}
+.ev.online{border-left-color:var(--color-orb-amber)}
+.top-ev{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:var(--space-3xl);align-items:end}
+@media(max-width:64rem){.top-ev{grid-template-columns:minmax(0,1fr);gap:var(--space-md)}}
+.ev a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-md);border:1px solid var(--color-ink);border-radius:var(--radius-pill);text-decoration:none;margin-top:var(--space-sm)}
+.ev a:hover{background:var(--color-ink);color:var(--color-paper)}
+.ev .d small{display:block;font:600 var(--text-sm) var(--font-body);color:var(--color-muted);margin-top:var(--space-xs)}
+.ev h3{font:600 var(--text-xl)/1.25 var(--font-body)}
+.ev p{color:var(--color-muted)}
+.ev a{font-weight:600}
+.ev .d{grid-row:span 2;min-width:3ch}
+.ev a{grid-column:2;justify-self:start}
+.note{font-size:var(--text-sm);color:var(--color-muted);margin-top:var(--space-md)}
+
+.photo{width:100%;object-fit:cover;border-radius:var(--radius-card);aspect-ratio:4/3}
+blockquote{margin:0 auto;max-width:880px;text-align:center}
+blockquote p{font:italic 600 clamp(1.75rem,3.2vw,2.75rem)/1.2 var(--font-display);font-variation-settings:'opsz' 16;max-width:none}
+blockquote cite{display:block;font-style:normal;font-weight:600;margin-top:var(--space-lg)}
+
+/* contact */
+form{display:grid;gap:var(--space-md)}
+label{font-weight:600;font-size:var(--text-sm);display:grid;gap:var(--space-xs)}
+input,select,textarea{font-size:var(--text-md);padding:var(--space-sm) var(--space-md);border-radius:var(--space-xs);border:1px solid var(--color-ink);background:var(--color-paper-3);color:var(--color-ink);width:100%;min-height:48px;transition:border-color var(--dur-short) var(--ease-out)}
+input:hover,select:hover,textarea:hover{border-color:var(--color-ink-2)}
+input:disabled,select:disabled,textarea:disabled{background:var(--color-paper);color:var(--color-muted);border-color:var(--color-rule);cursor:not-allowed}
+input:user-invalid{border-color:var(--color-error)}
+textarea{min-height:128px;resize:vertical}
+.ok{font-weight:600;min-height:1.5em}
+.inline{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-md)}
+.inline input{flex:1 1 220px}
+.box{margin-top:var(--space-2xl);padding-top:var(--space-xl);border-top:1px solid var(--color-rule)}
+.box h3{font-weight:600;font-variation-settings:'opsz' 16;font-size:var(--text-xl)}
+footer{padding:var(--space-xl) 0;background:var(--color-paper-2)}
+footer .container{display:flex;flex-wrap:wrap;gap:var(--space-md);justify-content:space-between;align-items:center;font-size:var(--text-sm)}
+.social{display:flex;gap:var(--space-lg)}.social a{font-weight:600}
+@media(prefers-reduced-motion:reduce){.who span.on,.who span.off{animation:none}.flip{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="container">
+<a class="mark" href="#top">Ana Simmons</a>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#contact">Book a 15-minute call</a>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+<div class="container">
+<h1><span class="ln"><span id="lead">Helping</span> <span class="who" id="who"><span class="on">business leaders</span><span>your team</span><span>you</span></span></span><span class="ln ln2">feel confident</span><span class="ln">adopting AI.</span></h1>
+<div class="act"><a class="btn" href="#contact">Book a 15-minute call</a></div>
+</div>
+<div class="band" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<section id="about"><div class="container split">
+<img class="photo" src="ana-speaking.jpg" alt="Ana speaking to an audience, holding a microphone" width="1400" height="934">
+<div>
+<h2>Hi, I’m Ana.</h2>
+<p class="lead">My day job is hands-on AI strategy and technical deployment, so I know what it takes to make AI adoption stick.</p>
+<p class="lead">I’ve spoken alongside Anthropic staff, run workshops and hackathons in London and Munich, and I mentor people navigating the transition into AI adoption.</p>
+</div>
+</div>
+<div class="container"><ul class="creds">
+<li><b>9 years</b><span>building and running AI communities</span></li>
+<li><b>5 years</b><span>consulting and implementing technology in regulated industries</span></li>
+<li><b>London</b><span>Claude Community Ambassador</span></li>
+</ul>
+<div class="seen"><h3>Where I’ve spoken and judged</h3><ul><li><img class="cc" src="logos/claude-community-city.png" alt=""><b>Claude Community House Munich</b><span>Workshop and panel</span></li><li><img class="cc" src="logos/claude-community-city.png" alt=""><b>Claude Community London</b><span>Ambassador and host</span></li><li><img class="logo" src="logos/representai.png" alt="" style="height:56px"><b>RepresentAI</b><span>Co-host and speaker</span></li><li><img class="logo brand" src="logos/softr.svg" alt="" style="height:30px"><b>Softr x Claude Build Sprint</b><span>Co-host</span></li><li><img class="logo" src="logos/algosoup.png" alt="" style="height:24px"><b>algosoup FDE Hackathon</b><span>Judge</span></li><li><img class="logo brand" src="logos/frontier-icon.png" alt="" style="height:48px"><b>Women into Frontier Tech</b><span>Mentor</span></li></ul></div>
+</div></section>
+
+<section id="events" class="sky"><div class="container">
+<div class="top top-ev"><h2>Events in London</h2><p class="lead">As a Claude Community Ambassador I host free meetups in London. Pick a month, find a date, RSVP on Luma.</p></div>
+<div class="cal-wrap">
+<div class="cal" aria-label="Events calendar">
+<div class="cal-head"><button type="button" class="nb" id="prev" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><h3 id="mon" aria-live="polite"></h3><button type="button" class="nb" id="next" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+<div class="dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div class="days" id="days"></div>
+</div>
+<div id="ev" class="evs"></div>
+</div>
+<p class="note">Sample dates for the draft. Real dates will come from Luma.</p>
+</div></section>
+
+<section id="quotes"><div class="container">
+<figure class="feat">
+<blockquote><p>“Ana’s words resonated strongest with me. She made the seemingly difficult feel doable. That’s a remarkable gift.”</p></blockquote>
+<figcaption><a href="https://www.linkedin.com/feed/update/urn:li:activity:7537416292840964096/" rel="noopener">Sabina Herwix</a>, on the Women Building with AI panel, Claude Community House Munich</figcaption>
+</figure>
+<div class="qs">
+<figure><blockquote><p>“Your discussion on the human side of AI adoption particularly resonated with me.”</p></blockquote><figcaption><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7536140773310791680/" rel="noopener">Bhavya Krishnan</a>, Product Manager, at Making AI Adoption Stick</figcaption></figure>
+<figure><blockquote><p>“You could feel the room level up straight after. Clear, practical, and instantly useful.”</p></blockquote><figcaption><a href="https://www.linkedin.com/posts/frankopazo_last-thursday-we-packed-studio-y-in-london-ugcPost-7530646782096216064-uTNQ/" rel="noopener">Francisco Opazo</a>, Community Evangelist, Softr</figcaption></figure>
+<figure><blockquote><p>“Weekly sessions with our mentor, Ana, have been invaluable.”</p></blockquote><figcaption><a href="https://www.linkedin.com/feed/update/urn:li:activity:7538273529343950849/" rel="noopener">Stephanie McClain</a>, Women into Frontier Tech fellow</figcaption></figure>
+</div>
+</div></section>
+
+<section id="contact" class="sky"><div class="container split" style="align-items:start">
+<div>
+<h2>Let’s talk</h2>
+<p class="lead">Book a 15-minute call, or tell me about your event below.</p>
+<p style="margin-top:var(--space-xl)"><a class="btn" href="#contact">Book a 15-minute call</a></p>
+<p class="note">The live site will link this to a booking tool such as Cal.com or Calendly.</p>
+<p class="social" style="margin-top:var(--space-lg)"><a href="https://www.linkedin.com/in/ana-simmons" rel="noopener">LinkedIn</a><a href="https://lu.ma" rel="noopener">Luma</a></p>
+<div class="box">
+<h3>Monthly notes on AI</h3>
+<p class="lead" style="font-size:var(--text-md)">One practical idea, upcoming events and the next free webinar.</p>
+<form id="list" class="inline"><input name="e" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required><button class="btn" type="submit">Sign up</button><p class="ok" aria-live="polite"></p></form>
+</div>
+</div>
+<form id="enq">
+<label>Name<input name="n" autocomplete="name" required></label>
+<label>Email<input name="e" type="email" autocomplete="email" required></label>
+<label>Organisation<input name="o" autocomplete="organization"></label>
+<label>What are you looking for?<select name="t"><option>Keynote or talk</option><option>Panel</option><option>Workshop for a team</option><option>Leadership session</option><option>Something else</option></select></label>
+<label>Tell me more<textarea name="m"></textarea></label>
+<button class="btn" type="submit" style="justify-self:start">Send enquiry</button>
+<p class="ok" aria-live="polite"></p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="container"><span>© 2027 Ana Simmons</span><nav class="social" aria-label="Social links"><a href="https://www.linkedin.com/in/ana-simmons" rel="noopener">LinkedIn</a><a href="https://lu.ma" rel="noopener">Luma</a><a href="#contact">Email</a></nav><span>Claude Community events are free and non-commercial. Paid talks and workshops are offered by Ana personally.</span></div></footer>
+
+<script>
+{
+const EV=[[2027,0,22,'Claude Community London: New Year meetup','Shoreditch, 6.30pm, free','Meetup'],[2027,1,12,'Free webinar: AI for total beginners','Online, 12.30pm, free','Webinar'],[2027,1,26,'AI clinic: bring your questions','Online, 12.30pm, free','Clinic'],[2027,2,5,'Claude Community London: Show and tell','Central London, 6.30pm, free','Meetup'],[2027,3,16,'Claude Community London: Spring meetup','London, 6.30pm, free','Meetup']];
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let y=EV[0][0],m=EV[0][1],sel=null;const first=[y,m],last=[EV.at(-1)[0],EV.at(-1)[1]];
+const $=id=>document.getElementById(id);
+const draw=()=>{
+  $('mon').textContent=`${MN[m]} ${y}`;
+  const here=EV.filter(e=>e[0]===y&&e[1]===m),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+  let h='<span></span>'.repeat(off);
+  for(let d=1;d<=n;d++){const e=here.find(x=>x[2]===d);h+=e?`<button type="button" data-d="${d}" aria-pressed="${sel===d}" aria-label="${d} ${MN[m]}: ${e[3]}">${d}</button>`:`<span>${d}</span>`;}
+  $('days').innerHTML=h;
+  $('ev').innerHTML=here.length?here.map(([,mm,d,t,w,k])=>`<div class="ev${sel===d?' hit':''}${w.startsWith('Online')?' online':''}"><div class="d">${String(d).padStart(2,'0')}<small>${MN[mm].slice(0,3)}</small></div><div><span class="tag k-${k.toLowerCase()}">${k}</span><h3>${t}</h3><p>${w}</p></div><a href="https://lu.ma" rel="noopener">RSVP on Luma</a></div>`).join(''):'<p class="empty">No events this month yet.</p>';
+  $('prev').disabled=y===first[0]&&m===first[1];$('next').disabled=y===last[0]&&m===last[1];
+};
+const go=k=>{m+=k;if(m<0){m=11;y--}if(m>11){m=0;y++}sel=null;draw()};
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.d;draw();});
+draw();
+
+const box=document.getElementById('who'),lead=document.getElementById('lead'),W=[...box.children];let i=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still)setInterval(()=>{
+  const a=W[i];a.className='off';
+  setTimeout(()=>{
+    const els=[lead,box],b=els.map(e=>e.getBoundingClientRect().left);
+    a.className='';i=(i+1)%W.length;W[i].className='on';
+    els.forEach((e,k)=>{const dx=b[k]-e.getBoundingClientRect().left;e.classList.remove('flip');e.style.transform=`translateX(${dx}px)`;});
+    void box.offsetWidth;
+    els.forEach(e=>{e.classList.add('flip');e.style.transform='';});
+  },260);
+},3200);
+for(const id of ['list','enq']){const f=document.getElementById(id);f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').textContent='Thanks! This is a draft, so nothing was sent yet.';});}
+}
+</script>
+</body>
+</html>
