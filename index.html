@@ -46,15 +46,17 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--color-paper-2);min-height:min(76svh,620px);display:grid;place-items:center;padding:var(--space-xl) 0 var(--space-2xl)}
-.hero h1{font-weight:600;font-variation-settings:'opsz' 16;font-size:clamp(1.55rem,6.4vw,5.5rem);line-height:1.08;letter-spacing:var(--tracking-display);text-align:center;position:relative;z-index:var(--z-raised)}
-.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1{font-weight:600;font-variation-settings:'opsz' 16;font-size:clamp(2.6rem,6.4vw,5.5rem);line-height:1.04;letter-spacing:var(--tracking-display);text-align:center;position:relative;z-index:var(--z-raised)}
+.hero h1 .ln{display:block}
+@media(min-width:48rem){.hero h1 .ln{white-space:nowrap}.l1 br{display:none}}
+@media(max-width:48rem){.hero{min-height:0;padding:var(--space-3xl) 0 var(--space-3xl)}}
 .hero h1 .ln2{font-style:italic}
 .hero h1 .l1{display:grid;justify-items:center}
-.l1>span{grid-area:1/1;white-space:nowrap;transition:opacity 700ms var(--ease-in-out)}
+.l1>span{grid-area:1/1;transition:opacity 700ms var(--ease-in-out)}
 .l1>span+span{display:none}
 .js .l1>span+span{display:block}
 .js .l1>span:not(.on){opacity:0}
-.hero .sub{max-width:46ch;margin:var(--space-lg) auto 0;text-align:center;font-size:var(--text-lead);color:var(--color-ink-2);position:relative;z-index:var(--z-raised)}
+.hero .sub{text-wrap:balance;max-width:46ch;margin:var(--space-lg) auto 0;text-align:center;font-size:var(--text-lead);color:var(--color-ink-2);position:relative;z-index:var(--z-raised)}
 .hero .act{display:flex;justify-content:center;margin-top:var(--space-lg);position:relative;z-index:var(--z-raised)}
 
 /* the spheres */
@@ -116,30 +118,30 @@ h2{font-weight:600;font-variation-settings:'opsz' 16;font-size:var(--text-sectio
 figure{margin:0}
 figcaption{margin-top:var(--space-lg);font-size:var(--text-sm);color:var(--color-muted)}
 figcaption a{color:var(--color-ink);font-weight:600}
-.qhead{display:flex;align-items:end;justify-content:space-between;gap:var(--space-lg);margin-bottom:var(--space-xl)}
+.qhead{display:flex;align-items:end;justify-content:space-between;gap:var(--space-lg);margin-bottom:var(--space-lg)}
 .qnav{display:flex;gap:var(--space-xs)}
 .qnav .nb{border:1px solid var(--color-ink)}
-.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--space-lg)) / 2);gap:var(--space-lg);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:var(--space-2xs)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--space-md)) / 3);gap:var(--space-md);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:var(--space-2xs)}
 .track::-webkit-scrollbar{display:none}
-@media(max-width:52rem){.track{grid-auto-columns:88%}}
-.track figure{scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-2xl) var(--space-xl);background:var(--color-paper-2);border-radius:16px}
-.track figure:first-child{background:var(--color-orb-sun)}
+@media(max-width:60rem){.track{grid-auto-columns:calc((100% - var(--space-md)) / 2)}}
+@media(max-width:36rem){.track{grid-auto-columns:82%}}
+.track figure{scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-lg);background:var(--color-paper-3);border-radius:12px;border-top:4px solid var(--color-orb-amber)}
 .track blockquote{text-align:left;margin:0;max-width:none}
-.track blockquote p{font:italic 600 clamp(1.375rem,2vw,1.875rem)/1.3 var(--font-display);font-variation-settings:'opsz' 16}
+.track blockquote p{font:italic 600 var(--text-lg)/1.35 var(--font-display);font-variation-settings:'opsz' 16}
 /* where */
 .seen{margin-top:var(--space-3xl)}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:var(--space-lg)}
 .seen h3{font-weight:600;font-variation-settings:'opsz' 16;font-size:var(--text-2xl);line-height:1.15}
-.seen ul{list-style:none;margin:var(--space-xl) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg)}
-@media(max-width:60rem){.seen ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.seen li{display:grid;grid-template-rows:72px auto auto;align-content:start;padding:var(--space-xl) var(--space-lg);background:var(--color-paper-3);border-radius:16px;border-top:6px solid var(--color-orb-amber)}
-.seen li img{align-self:center;display:block;width:auto;max-width:100%}
-.seen .cc{height:56px;border-radius:8px}
+.seen ul{list-style:none;margin:var(--space-lg) 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:220px;gap:var(--space-sm);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.seen ul::-webkit-scrollbar{display:none}
+.seen li{scroll-snap-align:start;display:grid;grid-template-rows:48px auto auto;align-content:start;padding:var(--space-md) var(--space-md) var(--space-lg);background:var(--color-paper-3);border-radius:12px;border-top:4px solid var(--color-orb-amber)}
+.seen li img{align-self:center;display:block;width:auto;max-width:100%;max-height:40px}
+.seen .cc{height:40px;border-radius:6px}
 .seen .logo{filter:brightness(0);opacity:.85}
 .seen .logo.brand{filter:none;opacity:1}
-.seen b{display:block;margin-top:var(--space-md);font:600 var(--text-lg)/1.3 var(--font-body)}
-.seen span{display:block;color:var(--color-muted);margin-top:var(--space-2xs)}
-@media(max-width:36rem){.seen ul{gap:var(--space-sm)}.seen li{padding:var(--space-lg) var(--space-md);grid-template-rows:56px auto auto}.seen li img{max-height:40px}.seen b{font-size:var(--text-md)}.seen span{font-size:var(--text-sm)}}
+.seen b{display:block;margin-top:var(--space-sm);font:600 var(--text-md)/1.3 var(--font-body)}
+.seen span{display:block;font-size:var(--text-sm);color:var(--color-muted);margin-top:var(--space-2xs)}
+@media(max-width:36rem){.seen ul{grid-auto-columns:44%}.seen h3{font-size:var(--text-xl)}.seen .qnav,.qhead .qnav{display:none}}
 /* calendar */
 .cal-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:var(--space-3xl);align-items:start}
 @media(max-width:64rem){.cal-wrap{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}.cal{max-width:460px}}
@@ -219,7 +221,7 @@ footer .container{display:flex;flex-wrap:wrap;gap:var(--space-md);justify-conten
 <main id="top">
 <section class="hero" aria-label="Introduction">
 <div class="container">
-<h1 aria-label="Helping business leaders, your team and you feel confident adopting AI."><span class="ln l1" id="l1" aria-hidden="true"><span class="on">Helping business leaders</span><span>Helping your team</span><span>Helping you</span></span><span class="ln ln2" aria-hidden="true">feel confident</span><span class="ln" aria-hidden="true">adopting AI.</span></h1>
+<h1 aria-label="Helping business leaders, your team and you feel confident adopting AI."><span class="ln l1" id="l1" aria-hidden="true"><span class="on">Helping <br>business leaders</span><span>Helping <br>your team</span><span>Helping <br>you</span></span><span class="ln ln2" aria-hidden="true">feel confident</span><span class="ln" aria-hidden="true">adopting AI.</span></h1>
 <p class="sub">I’m a speaker, workshop host and community educator, and I give independent advice to teams starting out with AI.</p>
 <div class="act"><a class="btn" href="#contact">Book Ana for your next event</a></div>
 </div>
@@ -234,7 +236,7 @@ footer .container{display:flex;flex-wrap:wrap;gap:var(--space-md);justify-conten
 <p class="lead">I’ve spoken alongside Anthropic staff, run workshops and hackathons in London and Munich, and I mentor people navigating the transition into AI adoption.</p>
 </div>
 </div>
-<div class="container"><div class="seen"><h3>Where I’ve spoken, hosted and judged</h3><ul><li><img class="cc" src="logos/claude-community-city.png" alt=""><b>Claude Community</b><span>London ambassador and host. Workshop and panel at Community House Munich</span></li><li><img class="logo" src="logos/earl.png" alt="" style="height:44px"><b>EARL Conference</b><span>Workshop on explainable AI</span></li><li><img class="logo" src="logos/retailweek.png" alt="" style="height:26px"><b>Retail Week Connect</b><span>Presented hackathon results</span></li><li><img class="logo brand" src="logos/softr.svg" alt="" style="height:30px"><b>Softr x Claude Build Sprint</b><span>Co-host</span></li><li><img class="logo brand" src="logos/frontier-icon.png" alt="" style="height:48px"><b>Women into Frontier Tech</b><span>Mentor</span></li><li><img class="logo" src="logos/representai.png" alt="" style="height:56px"><b>RepresentAI</b><span>Co-host and speaker</span></li><li><img class="logo brand" src="logos/londonr.png" alt="" style="height:44px"><b>LondonR</b><span>Host</span></li><li><img class="logo" src="logos/bathml.png" alt="" style="height:30px"><b>BathML</b><span>Co-organiser</span></li><li><img class="logo" src="logos/algosoup.png" alt="" style="height:24px"><b>algosoup FDE Hackathon</b><span>Judge</span></li></ul></div>
+<div class="container"><div class="seen"><div class="shead"><h3>Where I’ve spoken, hosted and judged</h3><div class="qnav"><button type="button" class="nb" id="sp" aria-label="Scroll logos back"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="nb" id="sn" aria-label="Scroll logos forward"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><ul id="strip" tabindex="0" aria-label="Places I have spoken, scroll sideways for more"><li><img class="cc" src="logos/claude-community-city.png" alt=""><b>Claude Community</b><span>Host in London, speaker in Munich</span></li><li><img class="logo" src="logos/earl.png" alt="" style="height:34px"><b>EARL Conference</b><span>Workshop on explainable AI</span></li><li><img class="logo" src="logos/retailweek.png" alt="" style="height:26px"><b>Retail Week Connect</b><span>Presented hackathon results</span></li><li><img class="logo brand" src="logos/softr.svg" alt="" style="height:30px"><b>Softr x Claude Build Sprint</b><span>Co-host</span></li><li><img class="logo brand" src="logos/frontier-icon.png" alt="" style="height:40px"><b>Women into Frontier Tech</b><span>Mentor</span></li><li><img class="logo" src="logos/representai.png" alt="" style="height:40px"><b>RepresentAI</b><span>Co-host and speaker</span></li><li><img class="logo brand" src="logos/londonr.png" alt="" style="height:34px"><b>LondonR</b><span>Host</span></li><li><img class="logo" src="logos/bathml.png" alt="" style="height:30px"><b>BathML</b><span>Co-organiser</span></li><li><img class="logo" src="logos/algosoup.png" alt="" style="height:24px"><b>algosoup FDE Hackathon</b><span>Judge</span></li></ul></div>
 </div></section>
 
 <section id="events" class="sky"><div class="container">
@@ -309,8 +311,8 @@ draw();
 const L=[...document.getElementById('l1').children];let i=0;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!still)setInterval(()=>{L[i].classList.remove('on');i=(i+1)%L.length;L[i].classList.add('on');},3600);
-const tr=$('track'),step=k=>{const f=tr.querySelector('figure');tr.scrollBy({left:k*(f.offsetWidth+parseFloat(getComputedStyle(tr).columnGap)),behavior:still?'auto':'smooth'})};
-$('qp').addEventListener('click',()=>step(-1));$('qn').addEventListener('click',()=>step(1));
+const step=(el,k)=>{const f=el.firstElementChild;el.scrollBy({left:k*(f.offsetWidth+parseFloat(getComputedStyle(el).columnGap)),behavior:still?'auto':'smooth'})};
+[['qp','qn','track'],['sp','sn','strip']].forEach(([a,b,t])=>{$(a).addEventListener('click',()=>step($(t),-1));$(b).addEventListener('click',()=>step($(t),1));});
 for(const id of ['list','enq']){const f=document.getElementById(id);f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').textContent='Thanks! This is a draft, so nothing was sent yet.';});}
 }
 </script>
